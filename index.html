@@ -1,0 +1,611 @@
+<!--
+  ================================================================
+  Venex Source — Portfolio Website
+  Coded by   : Eghosa
+  Assisted by: Claude AI (Anthropic)
+  Version    : 1.0  |  June 2026
+  ================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Jefferson Kadiri — Godot Game Developer</title>
+<meta name="description" content="Jefferson Kadiri (Venex Source) — Godot game developer with 3+ years experience. 100+ games shipped, 85+ clients worldwide. Tutorials on YouTube."/>
+<meta name="author" content="Jefferson Kadiri"/>
+<meta property="og:title" content="Jefferson Kadiri — Godot Game Developer"/>
+<meta property="og:description" content="100+ games shipped. 85+ clients worldwide. Godot dev & YouTube educator."/>
+<meta property="og:type" content="website"/>
+<!-- Lucide icons CDN -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Syne:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="favicon.png"/>
+  <meta property="og:image" content="og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="og-image.jpg"/>
+</head>
+<body>
+
+<!-- ── LOADER ─────────────────────────────────────────────────── -->
+<div id="loader">
+  <div class="loader-inner">
+    <img src="logo.png" alt="Venex Source" class="loader-logo"/>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+  </div>
+</div>
+
+<!-- ── NAV ────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img src="logo.png" alt="Venex Source" class="nav-logo-img"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#tutorials">Tutorials</a></li>
+    <li><a href="#services">Services</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's work</a>
+  <button class="nav-menu" id="menuBtn" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <ul>
+    <li><a href="#about"     class="drawer-link">About</a></li>
+    <li><a href="#games"     class="drawer-link">Games</a></li>
+    <li><a href="#tutorials" class="drawer-link">Tutorials</a></li>
+    <li><a href="#services"  class="drawer-link">Services</a></li>
+    <li><a href="#contact"   class="drawer-link">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <p class="hero-eye">Godot Developer · Educator · Creator</p>
+    <h1 class="hero-title">
+      <span class="ht">I BUILD</span>
+      <span class="ht ht-a">GAMES.</span>
+      <span class="ht ht-dim">I TEACH</span>
+      <span class="ht ht-a">PEOPLE.</span>
+    </h1>
+    <p class="hero-desc">
+      Hey, I'm Jefferson, a Godot game developer with 3+ years of hands-on experience.
+      100+ games shipped, 85+ clients worldwide, and a YouTube channel helping developers learn the craft.
+    </p>
+    <div class="hero-actions">
+      <a href="#games" class="btn-primary">See My Work</a>
+      <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="btn-ghost">
+        <i data-lucide="youtube" style="width:15px;height:15px;flex-shrink:0"></i>
+        Watch on YouTube
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <!-- Stat chip 1 — clickable -->
+      <a href="#games" class="hsc hsc-1">
+        <span class="hsc-icon"><i data-lucide="gamepad-2"></i></span>
+        <div>
+          <span class="hsc-n">100+</span>
+          <span class="hsc-l">Games Shipped</span>
+        </div>
+      </a>
+      <!-- Stat chip 2 — clickable -->
+      <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="hsc hsc-2">
+        <span class="hsc-icon"><i data-lucide="youtube"></i></span>
+        <div>
+          <span class="hsc-n">3K+</span>
+          <span class="hsc-l">Subscribers</span>
+        </div>
+      </a>
+      <!-- Central logo card -->
+      <div class="hero-logo-card">
+        <img src="logo.png" alt="Venex Source" class="hlc-img"/>
+        <div class="hlc-ring hlc-ring-1"></div>
+        <div class="hlc-ring hlc-ring-2"></div>
+      </div>
+      <!-- Stat chip 3 — clickable -->
+      <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="hsc hsc-3">
+        <span class="hsc-icon"><i data-lucide="briefcase"></i></span>
+        <div>
+          <span class="hsc-n">85+</span>
+          <span class="hsc-l">Clients Worldwide</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-track"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ─────────────────────────────────────────────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Godot Engine</span><span class="mq-sep">·</span>
+    <span>GDScript</span><span class="mq-sep">·</span>
+    <span>2D Games</span><span class="mq-sep">·</span>
+    <span>3D Games</span><span class="mq-sep">·</span>
+    <span>Multiplayer</span><span class="mq-sep">·</span>
+    <span>Mobile</span><span class="mq-sep">·</span>
+    <span>YouTube</span><span class="mq-sep">·</span>
+    <span>Itch.io</span><span class="mq-sep">·</span>
+    <span>Fiverr</span><span class="mq-sep">·</span>
+    <span>Upwork</span><span class="mq-sep">·</span>
+    <span>Godot Engine</span><span class="mq-sep">·</span>
+    <span>GDScript</span><span class="mq-sep">·</span>
+    <span>2D Games</span><span class="mq-sep">·</span>
+    <span>3D Games</span><span class="mq-sep">·</span>
+    <span>Multiplayer</span><span class="mq-sep">·</span>
+    <span>Mobile</span><span class="mq-sep">·</span>
+    <span>YouTube</span><span class="mq-sep">·</span>
+    <span>Itch.io</span><span class="mq-sep">·</span>
+    <span>Fiverr</span><span class="mq-sep">·</span>
+    <span>Upwork</span><span class="mq-sep">·</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ──────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="about-wrap">
+
+    <!-- Left: Stats panel (no photo) -->
+    <div class="about-visual reveal">
+      <div class="stats-panel">
+        <div class="sp-header">
+          <div class="sp-logo-box">
+            <img src="logo.png" alt="Venex Source" class="sp-logo"/>
+          </div>
+          <div>
+            <p class="sp-name">Jefferson Kadiri</p>
+            <p class="sp-handle">@VenexSource</p>
+          </div>
+        </div>
+        <div class="sp-divider"></div>
+        <div class="sp-stats">
+          <div class="sp-stat">
+            <span class="sp-stat-n">100+</span>
+            <span class="sp-stat-l">Games Shipped</span>
+          </div>
+          <div class="sp-stat">
+            <span class="sp-stat-n">85+</span>
+            <span class="sp-stat-l">Clients Worldwide</span>
+          </div>
+          <div class="sp-stat">
+            <span class="sp-stat-n">3K+</span>
+            <span class="sp-stat-l">YouTube Subs</span>
+          </div>
+          <div class="sp-stat">
+            <span class="sp-stat-n">210K+</span>
+            <span class="sp-stat-l">Video Views</span>
+          </div>
+          <div class="sp-stat">
+            <span class="sp-stat-n">3 yrs</span>
+            <span class="sp-stat-l">Experience</span>
+          </div>
+          <div class="sp-stat">
+            <span class="sp-stat-n">★ 5.0</span>
+            <span class="sp-stat-l">Client Rating</span>
+          </div>
+        </div>
+        <div class="sp-divider"></div>
+        <!-- Social icons row -->
+        <div class="sp-socials">
+          <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="sp-social" aria-label="YouTube">
+            <i data-lucide="youtube"></i>
+          </a>
+          <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="sp-social" aria-label="Fiverr">
+            <i data-lucide="briefcase"></i>
+          </a>
+            <a href="https://www.upwork.com/freelancers/~01478c6dd69ca203ae?mp_source=share" target="_blank" rel="noopener" class="sp-social" aria-label="Upwork">
+            <i data-lucide="layers"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/jefferson-kadiri" target="_blank" rel="noopener" class="sp-social" aria-label="LinkedIn">
+            <i data-lucide="linkedin"></i>
+          </a>
+          <a href="https://x.com/Venex_Source" target="_blank" rel="noopener" class="sp-social" aria-label="Twitter / X">
+            <i data-lucide="twitter"></i>
+          </a>
+          <a href="https://github.com/JeffersonKadiri" target="_blank" rel="noopener" class="sp-social" aria-label="GitHub">
+            <i data-lucide="github"></i>
+          </a>
+        </div>
+        <div class="av-pill">
+          <span class="av-dot"></span> Open to work
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Bio -->
+    <div class="about-body">
+      <p class="section-eye reveal">About Me</p>
+      <h2 class="section-title reveal">
+        Godot dev who<br><em>gets things done.</em>
+      </h2>
+      <p class="about-p reveal">
+        Hey! I'm Jefferson, a passionate Godot game developer with over 3 years of experience.
+        I've built 100+ games for 85+ clients worldwide, covering everything from 2D &amp; 3D gameplay,
+        UI, multiplayer, and ads integration to full project development.
+      </p>
+      <p class="about-p reveal">
+        I also run a YouTube channel (3K+ subs, 210K+ views) where I share tutorials and tips
+        on Godot development. If you need a reliable dev who knows Godot inside out, I'm your guy.
+        Let's bring your game idea to life.
+      </p>
+      <div class="about-tags reveal">
+        <span class="tag">Godot Engine</span>
+        <span class="tag">GDScript</span>
+        <span class="tag">2D Games</span>
+        <span class="tag">3D Games</span>
+        <span class="tag">Multiplayer</span>
+        <span class="tag">Mobile</span>
+        <span class="tag">Ads Integration</span>
+        <span class="tag">UI Design</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── GAMES ──────────────────────────────────────────────────── -->
+<section id="games">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-eye">Selected Work</p>
+      <h2 class="section-title">Games I've<br><em>shipped.</em></h2>
+    </div>
+    <p class="section-sub">100+ projects delivered. Here's a taste. Full portfolio on Itch.io.</p>
+  </div>
+
+  <div class="games-grid">
+
+    <!-- GAME CARD 1 -->
+    <article class="game-card reveal">
+      <div class="gc-img">
+        <img
+          src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=75"
+          alt="Game project placeholder"
+          loading="lazy"
+        />
+        <div class="gc-overlay"></div>
+        <span class="gc-badge gc-live">
+          <i data-lucide="play-circle" style="width:11px;height:11px"></i> Playable
+        </span>
+        <div class="gc-hover-cta">
+          <i data-lucide="external-link" style="width:13px;height:13px"></i> View Project
+        </div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-meta">
+          <span class="gc-tag">2D · Action</span>
+          <span class="gc-yr">2025</span>
+        </div>
+        <h3 class="gc-title">Project Title Here</h3>
+        <p class="gc-desc">Replace this with a 1–2 sentence description of your game. What's the core mechanic? What makes it fun?</p>
+        <a href="#" target="_blank" rel="noopener" class="gc-link">
+          View on Itch.io
+          <i data-lucide="arrow-right" style="width:13px;height:13px"></i>
+        </a>
+      </div>
+    </article>
+
+    <!-- GAME CARD 2 -->
+    <article class="game-card reveal">
+      <div class="gc-img">
+        <img
+          src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=75"
+          alt="Game project placeholder"
+          loading="lazy"
+        />
+        <div class="gc-overlay"></div>
+        <span class="gc-badge gc-live">
+          <i data-lucide="play-circle" style="width:11px;height:11px"></i> Playable
+        </span>
+        <div class="gc-hover-cta">
+          <i data-lucide="external-link" style="width:13px;height:13px"></i> View Project
+        </div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-meta">
+          <span class="gc-tag">3D · Multiplayer</span>
+          <span class="gc-yr">2025</span>
+        </div>
+        <h3 class="gc-title">Project Title Here</h3>
+        <p class="gc-desc">Replace this with a 1–2 sentence description of your game. What's the core mechanic? What makes it fun?</p>
+        <a href="#" target="_blank" rel="noopener" class="gc-link">
+          View on Itch.io
+          <i data-lucide="arrow-right" style="width:13px;height:13px"></i>
+        </a>
+      </div>
+    </article>
+
+    <!-- GAME CARD 3 -->
+    <article class="game-card reveal">
+      <div class="gc-img">
+        <img
+          src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=75"
+          alt="Game project placeholder"
+          loading="lazy"
+        />
+        <div class="gc-overlay"></div>
+        <span class="gc-badge">
+          <i data-lucide="clock" style="width:11px;height:11px"></i> In Dev
+        </span>
+        <div class="gc-hover-cta">
+          <i data-lucide="external-link" style="width:13px;height:13px"></i> View Project
+        </div>
+      </div>
+      <div class="gc-body">
+        <div class="gc-meta">
+          <span class="gc-tag">Mobile · Arcade</span>
+          <span class="gc-yr">2025</span>
+        </div>
+        <h3 class="gc-title">Project Title Here</h3>
+        <p class="gc-desc">Replace this with a 1–2 sentence description of your game. What's the core mechanic? What makes it fun?</p>
+        <a href="#" target="_blank" rel="noopener" class="gc-link">
+          View on Itch.io
+          <i data-lucide="arrow-right" style="width:13px;height:13px"></i>
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="games-footer reveal">
+    <a href="https://venex-source.itch.io/" target="_blank" rel="noopener" class="btn-outline">
+      <i data-lucide="layout-grid" style="width:14px;height:14px"></i>
+      View All Projects on Itch.io
+    </a>
+  </div>
+</section>
+
+<!-- ── TUTORIALS ──────────────────────────────────────────────── -->
+<section id="tutorials" class="tut-section">
+  <div class="tut-inner">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-eye">Learn Godot</p>
+        <h2 class="section-title">Start building<br><em>your first game.</em></h2>
+      </div>
+      <p class="section-sub">No fluff. Just the stuff that actually makes things work.</p>
+    </div>
+
+    <div class="tut-grid" id="tutFallback">
+      <article class="tut-card reveal">
+        <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-thumb-link">
+          <div class="tc-thumb">
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=700&q=70" alt="Godot tutorial" loading="lazy"/>
+            <div class="tc-play"><i data-lucide="play-circle"></i></div>
+          </div>
+        </a>
+        <div class="tc-body">
+          <span class="tc-tag">Beginner</span>
+          <h3 class="tc-title">Getting Started with Godot: Zero to First Game</h3>
+          <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-link">
+            <i data-lucide="youtube" style="width:13px;height:13px"></i> Watch on YouTube
+          </a>
+        </div>
+      </article>
+      <article class="tut-card reveal">
+        <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-thumb-link">
+          <div class="tc-thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="Godot tutorial" loading="lazy"/>
+            <div class="tc-play"><i data-lucide="play-circle"></i></div>
+          </div>
+        </a>
+        <div class="tc-body">
+          <span class="tc-tag">Intermediate</span>
+          <h3 class="tc-title">GDScript for Beginners: The Practical Way</h3>
+          <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-link">
+            <i data-lucide="youtube" style="width:13px;height:13px"></i> Watch on YouTube
+          </a>
+        </div>
+      </article>
+      <article class="tut-card reveal">
+        <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-thumb-link">
+          <div class="tc-thumb">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=700&q=70" alt="Godot tutorial" loading="lazy"/>
+            <div class="tc-play"><i data-lucide="play-circle"></i></div>
+          </div>
+        </a>
+        <div class="tc-body">
+          <span class="tc-tag">Advanced</span>
+          <h3 class="tc-title">Publishing Your Godot Game to Mobile</h3>
+          <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-link">
+            <i data-lucide="youtube" style="width:13px;height:13px"></i> Watch on YouTube
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tut-cta reveal">
+      <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="btn-outline">
+        <i data-lucide="youtube" style="width:14px;height:14px"></i>
+        See All Videos on YouTube
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ────────────────────────────────────────────────── -->
+<section id="services">
+  <div class="services-wrap">
+
+    <div class="section-head reveal">
+      <div>
+        <p class="section-eye">Work With Me</p>
+        <h2 class="section-title">What I can<br><em>build for you.</em></h2>
+      </div>
+      <p class="section-sub">Godot specialist available for freelance, full builds, and mentoring.</p>
+    </div>
+
+    <div class="sv-grid">
+
+      <div class="sv-card reveal">
+        <div class="sv-num">01</div>
+        <div class="sv-icon"><i data-lucide="gamepad-2"></i></div>
+        <h3 class="sv-title">Game Development</h3>
+        <p class="sv-desc">Full 2D &amp; 3D game development in Godot, from prototype to launch. Covers gameplay systems, UI, ads integration, multiplayer. You have the idea, I build it.</p>
+        <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="sv-link">
+          Hire on Fiverr <i data-lucide="arrow-right" style="width:12px;height:12px"></i>
+        </a>
+      </div>
+
+      <div class="sv-card reveal">
+        <div class="sv-num">02</div>
+        <div class="sv-icon"><i data-lucide="briefcase"></i></div>
+        <h3 class="sv-title">Freelance Projects</h3>
+        <p class="sv-desc">Available for freelance Godot work: feature builds, bug fixes, porting, or taking over an existing project. Reliable delivery, clear communication.</p>
+        <a href="https://www.upwork.com/freelancers/~01478c6dd69ca203ae?mp_source=share" target="_blank" rel="noopener" class="sv-link">
+          Find Me on Upwork <i data-lucide="arrow-right" style="width:12px;height:12px"></i>
+        </a>
+      </div>
+
+      <div class="sv-card reveal">
+        <div class="sv-num">03</div>
+        <div class="sv-icon"><i data-lucide="monitor-play"></i></div>
+        <h3 class="sv-title">Tutorials & Mentoring</h3>
+        <p class="sv-desc">3K+ subscribers learning Godot through my YouTube channel. Also available for 1-on-1 sessions if you want to learn faster, on your schedule.</p>
+        <a href="#contact" class="sv-link">
+          Get in Touch <i data-lucide="arrow-right" style="width:12px;height:12px"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Platform chips — all clickable -->
+    <div class="sv-platforms reveal">
+      <span class="svp-label">Find me on</span>
+      <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="briefcase" style="width:12px;height:12px"></i> Fiverr
+      </a>
+      <a href="https://www.upwork.com/freelancers/~01478c6dd69ca203ae?mp_source=share" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="layers" style="width:12px;height:12px"></i> Upwork
+      </a>
+      <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="youtube" style="width:12px;height:12px"></i> YouTube
+      </a>
+      <a href="https://www.linkedin.com/in/jefferson-kadiri" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="linkedin" style="width:12px;height:12px"></i> LinkedIn
+      </a>
+      <a href="https://x.com/Venex_Source" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="twitter" style="width:12px;height:12px"></i> Twitter
+      </a>
+      <a href="https://github.com/JeffersonKadiri" target="_blank" rel="noopener" class="svp-chip">
+        <i data-lucide="github" style="width:12px;height:12px"></i> GitHub
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────── -->
+<section id="contact" class="contact-section">
+  <div class="contact-wrap">
+
+    <div class="contact-left reveal">
+      <p class="section-eye">Let's Talk</p>
+      <h2 class="contact-title">Got a project<br>in mind?</h2>
+      <p class="contact-body">
+        Whether you want to hire me for a build, collaborate on something, or just ask a Godot question — reach out on any of these platforms.
+      </p>
+      <div class="contact-links">
+        <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="briefcase" class="cl-icon"></i> Fiverr
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+        <a href="https://www.upwork.com/freelancers/~01478c6dd69ca203ae?mp_source=share" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="layers" class="cl-icon"></i> Upwork
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+        <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="youtube" class="cl-icon"></i> YouTube
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/jefferson-kadiri" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="linkedin" class="cl-icon"></i> LinkedIn
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+        <a href="https://x.com/Venex_Source" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="twitter" class="cl-icon"></i> Twitter
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+        <a href="https://github.com/JeffersonKadiri" target="_blank" rel="noopener" class="cl-item">
+          <span class="cl-left">
+            <i data-lucide="github" class="cl-icon"></i> GitHub
+          </span>
+          <i data-lucide="arrow-up-right" class="cl-arr"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div class="contact-card">
+        <div class="cc-logo-wrap">
+          <img src="logo.png" alt="Venex Source" class="cc-logo"/>
+        </div>
+        <p class="cc-name">Jefferson Kadiri</p>
+        <p class="cc-handle">Venex Source</p>
+        <p class="cc-role">Godot Developer · Educator</p>
+        <div class="cc-divider"></div>
+        <p class="cc-note">Open to game dev projects, freelance builds, and collaborations. <a href="mailto:jeffersonkadiri@gmail.com" style="color:var(--accent)">jeffersonkadiri@gmail.com</a></p>
+        <a href="https://www.fiverr.com/venex248" target="_blank" rel="noopener" class="btn-primary cc-btn">
+          <i data-lucide="zap" style="width:14px;height:14px"></i>
+          Start a Project
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────── -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <img src="logo.png" alt="Venex Source" class="ft-logo"/>
+      <p class="ft-tag">Making games. Teaching developers.</p>
+    </div>
+    <nav class="ft-links" aria-label="Footer navigation">
+      <a href="#about">About</a>
+      <a href="#games">Games</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener">
+        <i data-lucide="youtube" style="width:13px;height:13px;display:inline;vertical-align:middle"></i> YouTube
+      </a>
+    </nav>
+  </div>
+  <p class="ft-copy">© 2026 Jefferson Kadiri · Venex Source. All rights reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.378.0/dist/umd/lucide.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
