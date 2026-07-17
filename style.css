@@ -127,6 +127,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .nav-menu {
   display:none; flex-direction:column; justify-content:center;
   align-items:flex-end; gap:5px; width:28px; height:28px;
+  margin-left:auto;
 }
 .nav-menu span {
   display:block; height:1.5px; background:var(--white);
@@ -292,15 +293,11 @@ section { padding: clamp(5rem,10vw,9rem) var(--pad); }
   display:flex; align-items:center; justify-content:center;
 }
 
-/* Central logo card */
+/* Central logo — no card, no border, just the mark floating */
 .hero-logo-card {
   position:relative; z-index:3;
   width:52%; height:52%;
-  background:var(--surface);
-  border:1px solid var(--border-h);
-  border-radius:var(--r-lg);
   display:flex; align-items:center; justify-content:center;
-  padding:1.5rem;
 }
 .hlc-img {
   width:80%; height:auto; object-fit:contain;
@@ -481,18 +478,42 @@ section { padding: clamp(5rem,10vw,9rem) var(--pad); }
 }
 .tag:hover { border-color:var(--accent); color:var(--accent); }
 
-/* ── GAMES ──────────────────────────────────────────────────── */
-#games { max-width:var(--max); margin:0 auto; }
-.games-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(340px,1fr));
-  gap:1.4rem;
+/* ── CAROUSEL ARROWS (shared: games + tutorials) ──────────────── */
+.carousel-arrows {
+  display:flex; gap:.6rem; margin-left:auto;
 }
+.car-arrow {
+  width:38px; height:38px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--card); border:1px solid var(--border-h);
+  border-radius:50%; color:var(--silver);
+  cursor:pointer; transition:background .2s, color .2s, border-color .2s;
+}
+.car-arrow svg { width:16px; height:16px; }
+.car-arrow:hover { background:var(--accent-t); border-color:var(--accent); color:var(--accent); }
+.car-arrow:disabled { opacity:.35; cursor:default; pointer-events:none; }
+
+/* ── GAMES (carousel) ───────────────────────────────────────── */
+#games { max-width:var(--max); margin:0 auto; }
+.carousel-wrap { position:relative; }
+.games-grid {
+  display:flex;
+  gap:1.4rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding-bottom:.5rem;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.games-grid::-webkit-scrollbar { display:none; }
 .game-card {
   background:var(--card);
   border:1px solid var(--border);
   border-radius:var(--r-lg); overflow:hidden;
   cursor:pointer;
+  flex:0 0 clamp(280px, 32vw, 360px);
+  scroll-snap-align:start;
   transition:transform .3s ease, border-color .3s ease;
 }
 .game-card:hover { transform:translateY(-7px); border-color:var(--border-h); }
@@ -567,13 +588,22 @@ section { padding: clamp(5rem,10vw,9rem) var(--pad); }
 }
 .tut-inner { max-width:var(--max); margin:0 auto; }
 .tut-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
-  gap:1.4rem; margin-bottom:3rem;
+  display:flex;
+  gap:1.4rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding-bottom:.5rem;
+  margin-bottom:3rem;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
 }
+.tut-grid::-webkit-scrollbar { display:none; }
 .tut-card {
   background:var(--card); border:1px solid var(--border);
   border-radius:var(--r-lg); overflow:hidden;
+  flex:0 0 clamp(260px, 30vw, 340px);
+  scroll-snap-align:start;
   transition:transform .3s, border-color .3s;
 }
 .tut-card:hover { transform:translateY(-6px); border-color:var(--border-h); }
@@ -596,7 +626,7 @@ section { padding: clamp(5rem,10vw,9rem) var(--pad); }
   filter:drop-shadow(0 2px 10px rgba(0,0,0,.6));
   transition:transform .25s;
 }
-.tut-card:hover .tc-play { background:rgba(200,150,62,.22); }
+.tut-card:hover .tc-play { background:rgba(0,0,0,.78); }
 .tut-card:hover .tc-play svg { transform:scale(1.1); }
 .tc-body { padding:1.35rem 1.5rem 1.6rem; }
 .tc-tag {
@@ -809,9 +839,11 @@ footer {
 }
 @media (max-width:640px) {
   .hero-title { font-size:clamp(3.5rem,14vw,5.5rem); }
-  .games-grid  { grid-template-columns:1fr; }
-  .tut-grid    { grid-template-columns:1fr; }
+  .game-card   { flex-basis:82vw; }
+  .tut-card    { flex-basis:78vw; }
   .sv-grid     { grid-template-columns:1fr; }
+  .section-head { align-items:flex-start; }
+  .carousel-arrows { margin-left:0; order:3; width:100%; justify-content:flex-end; }
   .ft-inner    { flex-direction:column; text-align:center; }
   .ft-brand    { flex-direction:column; }
   .ft-links    { justify-content:center; }

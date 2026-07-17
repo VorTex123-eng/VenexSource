@@ -140,4 +140,53 @@ document.addEventListener('DOMContentLoaded', () => {
     ytFallback.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
   }
 
+
+  // ── CAROUSEL ARROWS (games + tutorials) ──────────────────────
+  function setupCarousel(trackId, prevId, nextId) {
+    const track = document.getElementById(trackId);
+    const prev  = document.getElementById(prevId);
+    const next  = document.getElementById(nextId);
+    if (!track || !prev || !next) return;
+
+    const arrowWrap = prev.closest('.carousel-arrows');
+
+    function cardStep() {
+      const card = track.querySelector(':scope > *');
+      if (!card) return 320;
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.columnGap || style.gap || 0) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateArrowState() {
+      const hasOverflow = track.scrollWidth > track.clientWidth + 4;
+
+      // No overflow — nothing to scroll to, so hide the arrows entirely
+      if (arrowWrap) arrowWrap.style.display = hasOverflow ? 'flex' : 'none';
+      if (!hasOverflow) return;
+
+      const maxScroll = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= maxScroll;
+    }
+
+    prev.addEventListener('click', () => {
+      track.scrollBy({ left: -cardStep(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      track.scrollBy({ left: cardStep(), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateArrowState, { passive: true });
+    window.addEventListener('resize', updateArrowState, { passive: true });
+
+    // Re-check if cards are added/removed later (e.g. when Jeff swaps placeholders)
+    new MutationObserver(updateArrowState).observe(track, { childList: true });
+
+    updateArrowState();
+  }
+
+  setupCarousel('gamesGrid', 'gamesPrev', 'gamesNext');
+  setupCarousel('tutFallback', 'tutPrev', 'tutNext');
+
 }); // DOMContentLoaded

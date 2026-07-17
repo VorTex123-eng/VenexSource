@@ -270,9 +270,18 @@
       <h2 class="section-title">Games I've<br><em>shipped.</em></h2>
     </div>
     <p class="section-sub">100+ projects delivered. Here's a taste. Full portfolio on Itch.io.</p>
+    <div class="carousel-arrows">
+      <button class="car-arrow" id="gamesPrev" aria-label="Previous game">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button class="car-arrow" id="gamesNext" aria-label="Next game">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
   </div>
 
-  <div class="games-grid">
+  <div class="carousel-wrap">
+  <div class="games-grid" id="gamesGrid">
 
     <!-- GAME CARD 1 -->
     <article class="game-card reveal">
@@ -365,6 +374,7 @@
     </article>
 
   </div>
+  </div>
 
   <div class="games-footer reveal">
     <a href="https://venex-source.itch.io/" target="_blank" rel="noopener" class="btn-outline">
@@ -383,8 +393,17 @@
         <h2 class="section-title">Start building<br><em>your first game.</em></h2>
       </div>
       <p class="section-sub">No fluff. Just the stuff that actually makes things work.</p>
+      <div class="carousel-arrows">
+        <button class="car-arrow" id="tutPrev" aria-label="Previous tutorial">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <button class="car-arrow" id="tutNext" aria-label="Next tutorial">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
     </div>
 
+    <div class="carousel-wrap">
     <div class="tut-grid" id="tutFallback">
       <article class="tut-card reveal">
         <a href="https://www.youtube.com/@VenexSource" target="_blank" rel="noopener" class="tc-thumb-link">
@@ -431,6 +450,7 @@
           </a>
         </div>
       </article>
+    </div>
     </div>
 
     <div class="tut-cta reveal">
